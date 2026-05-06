@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+            <variable
+                name="viewModel"
+                type="com.example.idealibrary.RatingsViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/quantum_grey">
+
+        <Button
+            android:id="@+id/userRatingSave"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="24dp"
+            android:layout_weight="1"
+            android:text="Save"
+
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/userComment" />
+
+        <EditText
+            android:id="@+id/userComment"
+            android:layout_width="379dp"
+            android:layout_height="78dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:ems="10"
+            android:hint="Enter your experience"
+            android:inputType="text"
+            android:text=""
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/radioGroup" />
+
+        <TextView
+            android:id="@+id/placeName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Place name"
+            android:textSize="23dp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.498"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <RadioGroup
+            android:id="@+id/radioGroup"
+            android:saveEnabled="true"
+
+            android:layout_width="207dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvPickRating">
+
+
+            <RadioButton
+                android:id="@+id/radioButtonOption1"
+                android:layout_width="40dp"
+                android:layout_height="30dp"
+                android:text="1"
+                tools:layout_editor_absoluteX="147dp"
+                tools:layout_editor_absoluteY="429dp" />
+
+            <RadioButton
+                android:id="@+id/radioButtonOption2"
+                android:layout_width="40dp"
+                android:layout_height="30dp"
+                android:text="2"
+                tools:layout_editor_absoluteX="144dp"
+                tools:layout_editor_absoluteY="379dp" />
+
+            <RadioButton
+                android:id="@+id/radioButtonOption3"
+                android:layout_width="40dp"
+                android:layout_height="30dp"
+                android:text="3"
+                tools:layout_editor_absoluteX="200dp"
+                tools:layout_editor_absoluteY="439dp" />
+
+            <RadioButton
+                android:id="@+id/radioButtonOption4"
+                android:layout_width="40dp"
+                android:layout_height="30dp"
+                android:text="4"
+                tools:layout_editor_absoluteX="252dp"
+                tools:layout_editor_absoluteY="386dp" />
+
+            <RadioButton
+                android:id="@+id/radioButtonOption5"
+                android:layout_width="40dp"
+                android:layout_height="30dp"
+                android:text="5"
+                tools:layout_editor_absoluteX="253dp"
+                tools:layout_editor_absoluteY="432dp" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/tvPickRating"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="44dp"
+            android:text="What is your rating for this place"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.11"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <Button
+            android:id="@+id/deleteRating"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="8dp"
+            android:text="Delete Rating"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/userComment" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
