@@ -1,68 +1,54 @@
 # Idea Library
 
-An Android app that suggests things to do nearby. It looks at the current weather where you are and the interests you picked, then shows matching places on a map. You can rate the places you visit and add comments.
+**Android App for Weather-Aware Activity Recommendations**
+
+An Android app that suggests nearby activities based on the current weather and the user's interests. Recommended places from the Google Places API are shown on a Google Map, and users can rate them and leave comments, which are stored in a local Room database.
+
+> Bachelor's thesis, Josip Juraj Strossmayer University of Osijek, 2023. Author: Filip Krpes.
 
 ## Features
 
-### User profile
-- Set up a profile with your name on first launch.
-- Choose interest categories: **Sports**, **Culture**, **Animals** and **Camping**.
-- Your preferences are saved on the device, so you only set them once.
-
-### Location and weather
-- Detects your current location automatically.
-- Shows the current weather for your city: temperature, location name and a weather icon (clear, partly cloudy, cloudy, drizzle, rain, thunderstorm, snow, fog).
-- A slider sets the search radius for nearby activities.
-
-### Weather-aware recommendations
-- Each interest category maps to real place types, for example:
-  - Sports: gyms, bowling alleys, stadiums, bicycle stores
-  - Culture: museums, tourist attractions
-  - Animals: zoos, aquariums, pet stores
-  - Camping: campgrounds, RV parks
-- In bad weather (rain, snow, storms, fog) only indoor activities are shown.
-- If you haven't picked any interests, the app suggests a set of generally fun places.
-
-### Interactive map
-- Nearby recommendations appear as markers on a Google Map, centred on your location.
-- Each marker shows the place name, whether it is open now, its business status and its Google rating.
-
-### Personal ratings
-- Tap a marker's info window to rate the place from 1 to 5 and leave a comment.
-- Edit or delete your ratings at any time.
-- Ratings are stored locally on the device.
-- Marker colours reflect your ratings:
-  - 🟡 **Yellow**: places you rated 4–5
-  - 🟢 **Green**: places you rated 1–2
-  - 🔴 **Red**: places you haven't rated, or rated 3
-- Your comment and rating appear in the marker's info window.
+- User profile with a name and interest categories (Sports, Culture, Animals, Camping)
+- Automatic location detection and current weather display (temperature, city, weather icon)
+- Adjustable search radius for nearby activities
+- Interests mapped to Google Places types (e.g. Animals → zoo, aquarium, pet store)
+- Weather filtering: only indoor activities are suggested in rain, snow, storms or fog
+- Generic suggestions when no interests are selected
+- Map markers showing name, open/closed status, business status and Google rating
+- Personal 1–5 ratings and comments for each place, with editing and deletion
+- Marker colours based on your rating: yellow for 4–5, green for 1–2, red for unrated or 3
 
 ## Tech stack
 
 | Area | Technology |
 |---|---|
 | Language | Kotlin |
-| Platform | Android (min SDK 21, target SDK 32, compile SDK 33) |
-| Build | Gradle, Android Gradle Plugin 7.2.2 |
-| Maps | Google Maps SDK for Android (`play-services-maps`) |
-| Places | Google Places API (Nearby Search) via Retrofit, Places SDK |
-| Location | Google Play Services Location (`FusedLocationProviderClient`), Android `Geocoder` |
-| Weather | [OpenWeatherMap](https://openweathermap.org/api) Current Weather API |
-| Networking | Retrofit 2 + Gson converter |
-| Local database | Room (with Room KTX) |
-| Architecture | MVVM: ViewModel, LiveData, Repository |
+| Platform | Android (min SDK 21, target SDK 32) |
+| Maps | Google Maps SDK for Android |
+| Places | Google Places API (Nearby Search) |
+| Location | Play Services Location (FusedLocationProviderClient), Geocoder |
+| Weather | OpenWeatherMap Current Weather API |
+| Networking | Retrofit 2, Gson |
+| Database | Room |
+| Architecture | MVVM (ViewModel, LiveData, Repository) |
 | Concurrency | Kotlin Coroutines |
-| UI | XML layouts, ViewBinding / DataBinding, Material Components, ConstraintLayout |
-| Local storage | SharedPreferences (user profile and preferences) |
-| Secrets | Secrets Gradle Plugin (API key stored in `local.properties`) |
+| UI | XML layouts, ViewBinding, Material Components |
+| Local storage | SharedPreferences (profile and interests) |
 
-## Getting started
+## Architecture
 
-1. Clone the repository and open it in Android Studio.
-2. Get a **Google Maps Platform** API key with the Maps SDK for Android and the Places API enabled.
-3. Add the key to `local.properties` in the project root:
-   ```properties
-   MAPS_API_KEY=your_google_maps_api_key
-   ```
-4. Get an **OpenWeatherMap** API key and provide it as `defaultkey`, the value `MainActivity` uses for weather requests.
-5. Build and run the app on a device or emulator with Google Play Services, then grant location permission when asked.
+```
+UserProfileActivity ──── SharedPreferences   (name, interests)
+
+MainActivity
+     ├──── FusedLocationProviderClient + Geocoder   (user location, city)
+     └──── OpenWeatherMap API                       (current weather)
+     │
+     │  location, radius, weather ID
+     ▼
+GoogleMapsActivity
+     ├──── Google Places API (Retrofit)   (nearby places by type)
+     ├──── Google Maps SDK                (markers, info windows)
+     └──── RatingsViewModel
+              └── RatingsRepository ── Room database   (ratings, comments)
+```
